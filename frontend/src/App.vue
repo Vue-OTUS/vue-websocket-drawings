@@ -1,8 +1,11 @@
 <script setup>
+import { io } from 'socket.io-client'
 import ColorButton from './components/ColorButton.vue'
 import { useKonva } from './composables/useKonva'
 
-const { lineColor, clearStage } = useKonva()
+const socket = io('ws://127.0.0.1:3000')
+
+const { lineColor, clearStage } = useKonva(socket)
 </script>
 
 <template>
